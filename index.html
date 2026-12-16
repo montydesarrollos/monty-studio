@@ -319,6 +319,25 @@
   #cocinas .k-zone{border-color:#ffe08a;background:linear-gradient(180deg,rgba(255,224,138,.10),var(--card) 60%)}
   .link-mini.k{color:var(--gold)}
 
+
+  .pay-note{
+    margin:30px auto 0;max-width:900px;display:grid;grid-template-columns:repeat(3,1fr);gap:14px;
+    border:1px dashed var(--line);border-radius:14px;padding:20px;
+  }
+  .pn-row{display:flex;flex-direction:column;gap:3px;text-align:center}
+  .pn-lbl{font-size:.72rem;letter-spacing:.16em;text-transform:uppercase;color:var(--blue-bright);font-weight:700}
+  .pn-row strong{font-size:1rem;color:var(--ink);letter-spacing:.02em}
+  .pn-row small{font-size:.82rem;color:var(--muted)}
+  .pn-foot{grid-column:1/-1;text-align:center;color:var(--muted);font-size:.88rem}
+  @media(max-width:860px){.pay-note{grid-template-columns:1fr}}
+  .transfer-sub{font-size:.78rem;letter-spacing:.16em;text-transform:uppercase;color:var(--gold);font-weight:700;margin:18px 0 4px}
+
+  .top a.cta-mini.k{background:#f2b632;color:#1a1200}
+  .top a.cta-mini.k:hover{background:#ffcf5a}
+  @media(max-width:520px){.top-links{gap:8px}.top a.cta-mini{padding:9px 12px;font-size:.8rem}.top img{height:28px}}
+  .gtag{display:inline-block;font-size:.7rem;letter-spacing:.12em;text-transform:uppercase;font-weight:800;padding:4px 10px;border-radius:20px;margin-bottom:8px;display:table}
+  .gtag.rec{background:rgba(31,157,255,.15);color:var(--blue-bright)}
+  .gtag.cor{background:rgba(244,197,106,.15);color:var(--gold)}
   @media(max-width:860px){
     .value-grid,.pkgs,.steps,.vids,.gallery{grid-template-columns:1fr}
     .strip .wrap{grid-template-columns:repeat(3,1fr)}
@@ -335,7 +354,7 @@
   <div class="wrap">
     <img src="monty-studio-logo.png" alt="Monty Studio">
     <div class="top-links">
-      <a href="#cocinas" class="link-mini k">Cocinas</a>
+      <a href="#cocinas" class="cta-mini k">Diseño de cocinas</a>
       <a href="#paquetes" class="cta-mini">Ver paquetes</a>
     </div>
   </div>
@@ -379,15 +398,15 @@
     <div class="gallery">
       <div class="gvid">
         <video src="videos/Video_casa_amor.mp4" poster="videos/amor_poster.jpg" controls playsinline preload="metadata"></video>
-        <div class="gcap">Casa Amor · Recorrido habitado</div>
+        <div class="gcap"><span class="gtag rec">Ejemplo de Video Recorrido</span>Casa Amor · Recorrido habitado</div>
       </div>
       <div class="gvid">
         <video src="videos/CASA_PLATINO.mp4" poster="videos/platino_poster.jpg" controls playsinline preload="metadata"></video>
-        <div class="gcap">Casa Platino · Recorrido con narración</div>
+        <div class="gcap"><span class="gtag rec">Ejemplo de Video Recorrido</span>Casa Platino · Recorrido con narración</div>
       </div>
       <div class="gvid">
         <video src="videos/Plano_a_render_concordia.mp4" poster="videos/concordia_poster.jpg" controls playsinline preload="metadata"></video>
-        <div class="gcap">Casa Concordia · Plano a render</div>
+        <div class="gcap"><span class="gtag cor">Ejemplo de Video Corto</span>Casa Concordia · Plano a render</div>
       </div>
     </div>
   </div>
@@ -453,6 +472,7 @@
       <img src="renders/r20.jpg" alt="Render Monty Studio" loading="lazy">
       <img src="renders/r21.jpg" alt="Render Monty Studio" loading="lazy">
       <img src="renders/r22.jpg" alt="Render Monty Studio" loading="lazy">
+      <img src="renders/r23.jpg" alt="Render Monty Studio" loading="lazy">
       <img src="renders/r24.jpg" alt="Render Monty Studio" loading="lazy">
       <!-- duplicado para bucle infinito sin salto -->
       <img src="renders/r1.jpg" alt="" aria-hidden="true" loading="lazy">
@@ -477,6 +497,7 @@
       <img src="renders/r20.jpg" alt="" aria-hidden="true" loading="lazy">
       <img src="renders/r21.jpg" alt="" aria-hidden="true" loading="lazy">
       <img src="renders/r22.jpg" alt="" aria-hidden="true" loading="lazy">
+      <img src="renders/r23.jpg" alt="" aria-hidden="true" loading="lazy">
       <img src="renders/r24.jpg" alt="" aria-hidden="true" loading="lazy">
     </div>
   </div>
@@ -506,7 +527,7 @@
           <li>Entrega en 24–72 horas</li>
         </ul>
         <div class="pcta-group">
-          <a href="https://mpago.la/22woFbww" class="pcta outline">Comprar ahora</a>
+          <a href="https://mpago.li/2gBkxeB" class="pcta outline">Comprar ahora</a>
           <a href="https://wa.me/526681941106?text=Hola,%20me%20interesa%20el%20paquete%20Esencial%20de%20$1,999" class="pcta-wa">Tengo dudas</a>
         </div>
       </div>
@@ -526,7 +547,7 @@
           <li>Entrega en 24–72 horas</li>
         </ul>
         <div class="pcta-group">
-          <a href="https://mpago.la/1o6pppc" class="pcta solid">Comprar ahora →</a>
+          <a href="https://mpago.li/279EXkx" class="pcta solid">Comprar ahora →</a>
           <a href="https://wa.me/526681941106?text=Hola,%20me%20interesa%20el%20paquete%20Pro%20de%20$2,999" class="pcta-wa">Tengo dudas</a>
         </div>
       </div>
@@ -546,11 +567,17 @@
           <li>Entrega en 24–72 horas</li>
         </ul>
         <div class="pcta-group">
-          <a href="https://mpago.la/2xKvwkx" class="pcta outline">Comprar ahora</a>
+          <a href="https://mpago.li/1VxQ1rA" class="pcta outline">Comprar ahora</a>
           <a href="https://wa.me/526681941106?text=Hola,%20me%20interesa%20el%20paquete%20Premium%20de%20$4,999" class="pcta-wa">Tengo dudas</a>
         </div>
       </div>
 
+    </div>
+    <div class="pay-note">
+      <div class="pn-row"><span class="pn-lbl">Transferencia SPEI</span><strong>CLABE 722969010411717841</strong><small>Mercado Pago W · Arturo Tadeo Montoya Liera</small></div>
+      <div class="pn-row"><span class="pn-lbl">Depósito en OXXO</span><strong>Tarjeta 5428 7808 2247 3088</strong><small>Estamos tan cerca como tu OXXO más cercano</small></div>
+      <div class="pn-row"><span class="pn-lbl">Tarjeta de crédito</span><strong>Hasta 3 meses sin intereses</strong><small>Con el botón "Comprar ahora" de tu paquete</small></div>
+      <p class="pn-foot">Envíanos tu comprobante por WhatsApp con el paquete que elegiste y arrancamos tu proyecto.</p>
     </div>
   </div>
 </section>
@@ -587,7 +614,7 @@
           <li>Listo para promocionar</li>
         </ul>
         <div class="pcta-group">
-          <a href="https://mpago.la/2DkyGTU" class="pcta solid">Comprar $899 →</a>
+          <a href="https://mpago.li/22ae3XQ" class="pcta solid">Comprar $899 →</a>
         </div>
       </div>
       <div class="vid">
@@ -604,7 +631,7 @@
           <li>Ideal para redes rápidas</li>
         </ul>
         <div class="pcta-group">
-          <a href="https://mpago.la/1GNBVwQ" class="pcta outline">Comprar $449</a>
+          <a href="https://mpago.li/1QrsGjW" class="pcta outline">Comprar $449</a>
         </div>
       </div>
     </div>
@@ -633,7 +660,8 @@
           <li>Entrega en 24 h</li>
         </ul>
         <div class="pcta-group">
-          <a href="https://wa.me/526681941106?text=Hola%20Monty%20Studio%2C%20quiero%20el%20paquete%20Mini%20de%20cocina%20de%20%24499" class="pcta outline">Lo quiero</a>
+          <a href="https://mpago.li/1ik3v7b" class="pcta outline">Comprar ahora</a>
+          <a href="https://wa.me/526681941106?text=Hola%20Monty%20Studio%2C%20tengo%20dudas%20del%20paquete%20Mini%20de%20cocina%20de%20%24499" class="pcta-wa">Tengo dudas</a>
         </div>
       </div>
 
@@ -649,7 +677,8 @@
           <li>Entrega en 24 h</li>
         </ul>
         <div class="pcta-group">
-          <a href="https://wa.me/526681941106?text=Hola%20Monty%20Studio%2C%20quiero%20el%20paquete%20Básico%20de%20cocina%20de%20%241%2C499" class="pcta outline">Lo quiero</a>
+          <a href="https://mpago.li/1r6k3Cf" class="pcta outline">Comprar ahora</a>
+          <a href="https://wa.me/526681941106?text=Hola%20Monty%20Studio%2C%20tengo%20dudas%20del%20paquete%20Básico%20de%20cocina%20de%20%241%2C499" class="pcta-wa">Tengo dudas</a>
         </div>
       </div>
 
@@ -667,7 +696,8 @@
           <li>Entrega en 24 h</li>
         </ul>
         <div class="pcta-group">
-          <a href="https://wa.me/526681941106?text=Hola%20Monty%20Studio%2C%20quiero%20el%20paquete%20Visual%20de%20cocina%20de%20%241%2C999" class="pcta solid">Lo quiero →</a>
+          <a href="https://mpago.li/2wuzqQB" class="pcta solid">Comprar ahora →</a>
+          <a href="https://wa.me/526681941106?text=Hola%20Monty%20Studio%2C%20tengo%20dudas%20del%20paquete%20Visual%20de%20cocina%20de%20%241%2C999" class="pcta-wa">Tengo dudas</a>
         </div>
       </div>
 
@@ -686,15 +716,22 @@
           <li>Entrega en 24–48 h</li>
         </ul>
         <div class="pcta-group">
-          <a href="https://wa.me/526681941106?text=Hola%20Monty%20Studio%2C%20quiero%20el%20paquete%20Ejecutivo%20de%20cocina%20de%20%243%2C499" class="pcta outline">Lo quiero</a>
+          <a href="https://mpago.li/2punS2K" class="pcta outline">Comprar ahora</a>
+          <a href="https://wa.me/526681941106?text=Hola%20Monty%20Studio%2C%20tengo%20dudas%20del%20paquete%20Ejecutivo%20de%20cocina%20de%20%243%2C499" class="pcta-wa">Tengo dudas</a>
         </div>
       </div>
 
     </div>
     <p class="k-note">Básico, Visual y Ejecutivo incluyen cocinas de hasta 5 metros lineales. Metro extra: +$400 en Básico y Visual, +$700 en Ejecutivo. La isla cuenta como metros. Los tiempos de entrega pueden variar según la carga de trabajo.</p>
+    <div class="pay-note">
+      <div class="pn-row"><span class="pn-lbl">Transferencia SPEI</span><strong>CLABE 722969010411717841</strong><small>Mercado Pago W · Arturo Tadeo Montoya Liera</small></div>
+      <div class="pn-row"><span class="pn-lbl">Depósito en OXXO</span><strong>Tarjeta 5428 7808 2247 3088</strong><small>Estamos tan cerca como tu OXXO más cercano</small></div>
+      <div class="pn-row"><span class="pn-lbl">Tarjeta de crédito</span><strong>Hasta 3 meses sin intereses</strong><small>Con el botón "Comprar ahora" de tu paquete</small></div>
+      <p class="pn-foot">Envíanos tu comprobante por WhatsApp con el paquete que elegiste y arrancamos tu proyecto.</p>
+    </div>
 
     <div class="k-steps">
-      <div class="k-step"><div class="n">01</div><h3>Fotos y medidas</h3><p>Una foto de cada muro con la cinta métrica visible, la altura y un croquis a mano.</p></div>
+      <div class="k-step"><div class="n">01</div><h3>Fotos y medidas</h3><p>Una foto de cada muro y sus medidas: con la cinta en la foto, escritas sobre la imagen o en un mensaje aparte.</p></div>
       <div class="k-step"><div class="n">02</div><h3>Tu cocina a tu gusto</h3><p>Material, herrajes, colores, acabado, cubierta y electrodomésticos. Te guiamos por WhatsApp.</p></div>
       <div class="k-step"><div class="n">03</div><h3>Diseñamos</h3><p>Distribución y renders realistas. En el Ejecutivo, también planos, despiece y lista de materiales.</p></div>
       <div class="k-step"><div class="n">04</div><h3>Recibes tu proyecto</h3><p>En 24 a 48 horas, listo para decidir, presentar a tu cliente o mandar a fabricar.</p></div>
@@ -759,7 +796,7 @@
       </details>
       <details>
         <summary>¿Qué necesitan para diseñar mi cocina?</summary>
-        <p>Fotos de cada muro con la cinta métrica visible, las medidas de largo y altura, y dónde están las tomas de agua, gas y luz, ventanas y puertas. Un croquis a mano con medidas ayuda mucho. Lo demás (material, herrajes, colores y cubierta) te lo preguntamos por WhatsApp.</p>
+        <p>Fotos de cada muro y sus medidas de largo y altura (con la cinta en la foto, escritas sobre la imagen o en un mensaje aparte), y dónde están las tomas de agua, gas y luz, ventanas y puertas. Un croquis a mano con medidas ayuda mucho. Lo demás (material, herrajes, colores y cubierta) te lo preguntamos por WhatsApp.</p>
       </details>
       <details>
         <summary>¿Fabrican la cocina?</summary>
@@ -785,12 +822,15 @@
        Escribir por WhatsApp
     </a>
 
-    <div class="transfer">
-      <div class="transfer-title">¿Prefieres transferencia?</div>
+    <div class="transfer" id="pago">
+      <div class="transfer-title">Paga sin comisión</div>
+      <div class="transfer-sub">Transferencia SPEI</div>
       <div class="transfer-row"><span>Banco</span><strong>Mercado Pago W</strong></div>
       <div class="transfer-row"><span>Titular</span><strong>Arturo Tadeo Montoya Liera</strong></div>
       <div class="transfer-row"><span>CLABE</span><strong>722969010411717841</strong></div>
-      <p class="transfer-note">Haz tu transferencia y envíanos el comprobante por WhatsApp junto con el paquete que elegiste. Empezamos tu proyecto el mismo día.</p>
+      <div class="transfer-sub">Depósito en efectivo en OXXO</div>
+      <div class="transfer-row"><span>Tarjeta</span><strong>5428 7808 2247 3088</strong></div>
+      <p class="transfer-note">Envíanos tu comprobante por WhatsApp junto con el paquete que elegiste. Empezamos tu proyecto en cuanto validamos tu pago.</p>
     </div>
   </div>
 </section>
