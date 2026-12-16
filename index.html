@@ -342,7 +342,17 @@
   }
   .r2v-lbl.v{background:var(--blue);color:#1a1200}
   .r2v .gcap{padding:12px 4px 2px}
-  @media(max-width:860px){.k-gal,.k-r2v{grid-template-columns:1fr}.k-gal{gap:12px}}
+  .k-ba{display:grid;grid-template-columns:1fr auto 1fr;gap:14px;align-items:center;background:var(--card);border:1px solid var(--line);border-radius:18px;padding:16px;margin-bottom:48px}
+  .k-ba>div{position:relative}
+  .k-ba img{width:100%;aspect-ratio:3/4;object-fit:cover;display:block;border-radius:12px;background:#000}
+  .k-ba .arrow{font-size:1.8rem;color:var(--blue-bright);font-weight:800}
+  .k-ba-cap{grid-column:1/-1;text-align:center;color:var(--muted);font-size:.95rem;padding:4px 0 2px}
+  .k-gal-note{text-align:center;color:var(--muted);font-size:.98rem;max-width:640px;margin:0 auto 22px}
+  .k-gal-note strong{color:var(--ink)}
+  .k-gal figure.wide{grid-column:1/-1}
+  .k-gal figure.wide img{aspect-ratio:16/9}
+  @media(max-width:860px){.k-gal,.k-r2v{grid-template-columns:1fr}.k-gal{gap:12px}.k-gal figure.wide img{aspect-ratio:4/3}
+    .k-ba{grid-template-columns:1fr 1fr;gap:10px;padding:12px}.k-ba .arrow{display:none}}
 
 
   .pay-note{
@@ -672,14 +682,26 @@
       <p>Mándanos fotos y medidas de tu espacio y te entregamos el diseño, renders y, si lo necesitas, el proyecto completo listo para fabricar. Para clientes, arquitectos, carpinteros y constructoras de todo México.</p>
     </div>
 
+    <!-- Antes y después -->
+    <div class="k-r2v-head">
+      <div class="eyebrow">Así funciona</div>
+      <h3>De tu foto a tu cocina diseñada</h3>
+    </div>
+    <div class="k-ba">
+      <div><span class="r2v-lbl">Tu foto</span><img src="cocinas/k1-antes.jpg" alt="Foto del espacio vacío que envió el cliente" loading="lazy" style="object-position:50% 70%"></div>
+      <div class="arrow">→</div>
+      <div><span class="r2v-lbl v">Tu diseño</span><img src="cocinas/k1.jpg" alt="Cocina en L diseñada para ese espacio" loading="lazy"></div>
+      <p class="k-ba-cap">El cliente nos mandó esta foto de su espacio vacío con sus medidas. Le entregamos su cocina diseñada desde cero, a su medida.</p>
+    </div>
+
     <!-- Galería de cocinas -->
+    <p class="k-gal-note">Estos son <strong>ejemplos de cocinas que diseñamos desde cero</strong>. No son modelos de catálogo: cada cocina se diseña a la medida de tu espacio y en el estilo que tú quieras.</p>
     <div class="k-gal">
-      <figure><img src="cocinas/k1.jpg" alt="Cocina en L con madera, gris y barra con celosía" loading="lazy"><figcaption>Cocina en L con barra y celosía de madera</figcaption></figure>
       <figure><img src="cocinas/k2.jpg" alt="Cocina de nogal con isla y cubierta de mármol" loading="lazy"><figcaption>Nogal con isla de mármol</figcaption></figure>
       <figure><img src="cocinas/k3.jpg" alt="Cocina negra con isla de granito e iluminación lineal" loading="lazy"><figcaption>Cocina negra con isla de granito</figcaption></figure>
       <figure><img src="cocinas/k4.jpg" alt="Bar de madera oscura con barra de mármol negro y cava" loading="lazy"><figcaption>Bar con cava y barra de mármol negro</figcaption></figure>
       <figure><img src="cocinas/k7.jpg" alt="Cocina de nogal con isla blanca y repisas flotantes" loading="lazy"><figcaption>Nogal con isla blanca y repisas flotantes</figcaption></figure>
-      <figure><img src="cocinas/k8.jpg" alt="Cocina de nogal con isla, habitada" loading="lazy"><figcaption>La misma cocina, ya habitada</figcaption></figure>
+      <figure class="wide"><img src="cocinas/k8.jpg" alt="Cocina de nogal con isla, habitada" loading="lazy"><figcaption>La misma cocina, ya habitada</figcaption></figure>
     </div>
 
     <!-- Del render al video -->
@@ -908,7 +930,7 @@
 <script>
   (function(){
     // marca para animar: títulos, párrafos de sección, tarjetas, pasos, videos
-    var sel = 'h1, h2, .sec-head p, .vcard, .pkg, .vid, .step, .gvid, .k-gal figure, .r2v, .transfer, .launch h2, .launch p';
+    var sel = 'h1, h2, .sec-head p, .vcard, .pkg, .vid, .step, .gvid, .k-gal figure, .r2v, .k-ba, .transfer, .launch h2, .launch p';
     document.querySelectorAll(sel).forEach(function(el){ el.classList.add('reveal'); });
     var io = new IntersectionObserver(function(entries){
       entries.forEach(function(e){
