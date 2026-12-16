@@ -313,6 +313,7 @@
     background:linear-gradient(180deg,rgba(242,182,50,.12),var(--card) 40%);
     box-shadow:0 20px 60px rgba(242,182,50,.16);
   }
+  #cocinas .pay-steps li::before{color:#1a1200}
   #cocinas .pkg .tag,#cocinas .pkg .pcta.solid{background:var(--blue);color:#1a1200}
   #cocinas .pkg .pcta.solid:hover{background:var(--blue-bright)}
   #cocinas .pkg li.gift,#cocinas .pkg li.gift::before{color:#ffe08a}
@@ -364,6 +365,14 @@
   .pn-row strong{font-size:1rem;color:var(--ink);letter-spacing:.02em}
   .pn-row small{font-size:.82rem;color:var(--muted)}
   .pn-foot{grid-column:1/-1;text-align:center;color:var(--muted);font-size:.88rem}
+  .pay-steps-t{font-size:.72rem;letter-spacing:.16em;text-transform:uppercase;color:var(--blue-bright);font-weight:700;margin:6px 0 10px}
+  .pay-steps{list-style:none;counter-reset:ps;display:grid;grid-template-columns:repeat(3,1fr);gap:12px;text-align:left}
+  .pay-steps li{counter-increment:ps;position:relative;padding:12px 12px 12px 44px;background:rgba(255,255,255,.03);border-radius:10px;color:var(--muted);font-size:.88rem;line-height:1.45}
+  .pay-steps li::before{content:counter(ps);position:absolute;left:12px;top:11px;width:22px;height:22px;border-radius:50%;background:var(--blue);color:#04121f;font-weight:800;font-size:.8rem;display:flex;align-items:center;justify-content:center}
+  .pay-steps b{color:var(--ink)}
+  .pay-steps a,.transfer-note a{color:#25d366;font-weight:700;text-decoration:none;white-space:nowrap}
+  .transfer-note b{color:var(--ink)}
+  @media(max-width:860px){.pay-steps{grid-template-columns:1fr}}
   @media(max-width:860px){.pay-note{grid-template-columns:1fr}}
   .transfer-sub{font-size:.78rem;letter-spacing:.16em;text-transform:uppercase;color:var(--gold);font-weight:700;margin:18px 0 4px}
 
@@ -612,7 +621,12 @@
       <div class="pn-row"><span class="pn-lbl">Transferencia SPEI</span><strong>CLABE 722969010411717841</strong><small>Mercado Pago W · Arturo Tadeo Montoya Liera</small></div>
       <div class="pn-row"><span class="pn-lbl">Depósito en OXXO</span><strong>Tarjeta 5428 7808 2247 3088</strong><small>Estamos tan cerca como tu OXXO más cercano</small></div>
       <div class="pn-row"><span class="pn-lbl">Tarjeta de crédito</span><strong>Hasta 3 meses sin intereses</strong><small>Con el botón "Comprar ahora" de tu paquete</small></div>
-      <p class="pn-foot">Envíanos tu comprobante por WhatsApp con el paquete que elegiste y arrancamos tu proyecto.</p>
+      <div class="pn-foot"><div class="pay-steps-t">Después de pagar</div>
+      <ol class="pay-steps">
+        <li><b>Paga</b> con el botón "Comprar ahora", por transferencia SPEI o en efectivo en OXXO.</li>
+        <li>En transferencia u OXXO, pon como <b>referencia o concepto</b> tu nombre o el nombre de tu proyecto.</li>
+        <li><b>Manda tu comprobante</b> a nuestro <a href="https://wa.me/526681941106?text=Hola%20Monty%20Studio%2C%20te%20env%C3%ADo%20mi%20comprobante%20de%20pago">WhatsApp 668 194 1106</a> con el paquete que elegiste. Lo verificamos y arrancamos tu proyecto.</li>
+      </ol></div>
     </div>
   </div>
 </section>
@@ -808,7 +822,12 @@
       <div class="pn-row"><span class="pn-lbl">Transferencia SPEI</span><strong>CLABE 722969010411717841</strong><small>Mercado Pago W · Arturo Tadeo Montoya Liera</small></div>
       <div class="pn-row"><span class="pn-lbl">Depósito en OXXO</span><strong>Tarjeta 5428 7808 2247 3088</strong><small>Estamos tan cerca como tu OXXO más cercano</small></div>
       <div class="pn-row"><span class="pn-lbl">Tarjeta de crédito</span><strong>Hasta 3 meses sin intereses</strong><small>Con el botón "Comprar ahora" de tu paquete</small></div>
-      <p class="pn-foot">Envíanos tu comprobante por WhatsApp con el paquete que elegiste y arrancamos tu proyecto.</p>
+      <div class="pn-foot"><div class="pay-steps-t">Después de pagar</div>
+      <ol class="pay-steps">
+        <li><b>Paga</b> con el botón "Comprar ahora", por transferencia SPEI o en efectivo en OXXO.</li>
+        <li>En transferencia u OXXO, pon como <b>referencia o concepto</b> tu nombre o el nombre de tu proyecto.</li>
+        <li><b>Manda tu comprobante</b> a nuestro <a href="https://wa.me/526681941106?text=Hola%20Monty%20Studio%2C%20te%20env%C3%ADo%20mi%20comprobante%20de%20pago">WhatsApp 668 194 1106</a> con el paquete que elegiste. Lo verificamos y arrancamos tu proyecto.</li>
+      </ol></div>
     </div>
 
     <div class="k-steps">
@@ -884,6 +903,10 @@
         <p>Sí, en Los Mochis y alrededores, hasta Guasave y los ejidos antes de Guasave. Si fabricas con nosotros, lo que pagaste por el diseño se abona al 100%. Fuera de esa zona te entregamos el diseño o el proyecto Ejecutivo para que lo fabrique tu carpintero.</p>
       </details>
       <details>
+        <summary>¿Cómo pago y cómo confirmo mi pago?</summary>
+        <p>Puedes pagar con el botón "Comprar ahora" de tu paquete (tarjeta, hasta 3 meses sin intereses), por transferencia SPEI o en efectivo en OXXO. En transferencia u OXXO pon como referencia o concepto tu nombre o el de tu proyecto. Después, en cualquier forma de pago, mándanos tu comprobante por WhatsApp al 668 194 1106 con el paquete que elegiste. Lo verificamos y empezamos tu proyecto.</p>
+      </details>
+      <details>
         <summary>¿Trabajan en toda la República?</summary>
         <p>Sí. Todo es digital: nos mandas tu modelo y te entregamos por internet, estés donde estés en México o Latinoamérica.</p>
       </details>
@@ -911,7 +934,7 @@
       <div class="transfer-row"><span>CLABE</span><strong>722969010411717841</strong></div>
       <div class="transfer-sub">Depósito en efectivo en OXXO</div>
       <div class="transfer-row"><span>Tarjeta</span><strong>5428 7808 2247 3088</strong></div>
-      <p class="transfer-note">Envíanos tu comprobante por WhatsApp junto con el paquete que elegiste. Empezamos tu proyecto en cuanto validamos tu pago.</p>
+      <p class="transfer-note"><b>Importante:</b> pon como referencia o concepto tu nombre o el de tu proyecto, y manda tu comprobante a nuestro <a href="https://wa.me/526681941106?text=Hola%20Monty%20Studio%2C%20te%20env%C3%ADo%20mi%20comprobante%20de%20pago">WhatsApp 668 194 1106</a> con el paquete que elegiste. Empezamos en cuanto verificamos tu pago.</p>
     </div>
   </div>
 </section>
