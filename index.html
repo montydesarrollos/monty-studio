@@ -319,6 +319,31 @@
   #cocinas .k-zone{border-color:#ffe08a;background:linear-gradient(180deg,rgba(255,224,138,.10),var(--card) 60%)}
   .link-mini.k{color:var(--gold)}
 
+  /* ---------- cocinas: galería y render a video ---------- */
+  .k-gal{display:grid;grid-template-columns:repeat(2,1fr);gap:16px;margin-bottom:56px}
+  .k-gal figure{position:relative;border-radius:16px;overflow:hidden;border:1px solid var(--line);background:#000}
+  .k-gal img{width:100%;aspect-ratio:4/3;object-fit:cover;display:block;transition:transform .6s ease}
+  .k-gal figure:hover img{transform:scale(1.04)}
+  .k-gal figcaption{
+    position:absolute;left:0;right:0;bottom:0;padding:28px 16px 12px;font-size:.84rem;font-weight:600;color:#f3e6c8;
+    background:linear-gradient(180deg,transparent,rgba(14,11,6,.85));
+  }
+  .k-r2v-head{text-align:center;margin:0 auto 26px;max-width:560px}
+  .k-r2v-head h3{font-size:clamp(1.3rem,3vw,1.7rem);margin-bottom:8px}
+  .k-r2v-head p{color:var(--muted);font-size:.96rem}
+  .k-r2v{display:grid;grid-template-columns:repeat(2,1fr);gap:22px;margin-bottom:56px}
+  .r2v{background:var(--card);border:1px solid var(--line);border-radius:18px;padding:14px}
+  .r2v-pair{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+  .r2v-pair>div{position:relative}
+  .r2v-pair img,.r2v-pair video{width:100%;aspect-ratio:9/16;object-fit:cover;display:block;border-radius:12px;background:#000}
+  .r2v-lbl{
+    position:absolute;top:10px;left:10px;z-index:1;font-size:.66rem;letter-spacing:.14em;text-transform:uppercase;font-weight:800;
+    padding:4px 9px;border-radius:20px;background:rgba(14,11,6,.75);color:var(--blue-bright);pointer-events:none;
+  }
+  .r2v-lbl.v{background:var(--blue);color:#1a1200}
+  .r2v .gcap{padding:12px 4px 2px}
+  @media(max-width:860px){.k-gal,.k-r2v{grid-template-columns:1fr}.k-gal{gap:12px}}
+
 
   .pay-note{
     margin:30px auto 0;max-width:900px;display:grid;grid-template-columns:repeat(3,1fr);gap:14px;
@@ -646,6 +671,40 @@
       <h2>Ve tu cocina <span class="blue">antes de fabricarla</span>.</h2>
       <p>Mándanos fotos y medidas de tu espacio y te entregamos el diseño, renders y, si lo necesitas, el proyecto completo listo para fabricar. Para clientes, arquitectos, carpinteros y constructoras de todo México.</p>
     </div>
+
+    <!-- Galería de cocinas -->
+    <div class="k-gal">
+      <figure><img src="cocinas/k1.jpg" alt="Cocina en L con madera, gris y barra con celosía" loading="lazy"><figcaption>Cocina en L con barra y celosía de madera</figcaption></figure>
+      <figure><img src="cocinas/k2.jpg" alt="Cocina de nogal con isla y cubierta de mármol" loading="lazy"><figcaption>Nogal con isla de mármol</figcaption></figure>
+      <figure><img src="cocinas/k3.jpg" alt="Cocina negra con isla de granito e iluminación lineal" loading="lazy"><figcaption>Cocina negra con isla de granito</figcaption></figure>
+      <figure><img src="cocinas/k4.jpg" alt="Bar de madera oscura con barra de mármol negro y cava" loading="lazy"><figcaption>Bar con cava y barra de mármol negro</figcaption></figure>
+      <figure><img src="cocinas/k7.jpg" alt="Cocina de nogal con isla blanca y repisas flotantes" loading="lazy"><figcaption>Nogal con isla blanca y repisas flotantes</figcaption></figure>
+      <figure><img src="cocinas/k8.jpg" alt="Cocina de nogal con isla, habitada" loading="lazy"><figcaption>La misma cocina, ya habitada</figcaption></figure>
+    </div>
+
+    <!-- Del render al video -->
+    <div class="k-r2v-head">
+      <div class="eyebrow">Del render al video</div>
+      <h3>Tu cocina, con vida</h3>
+      <p>Convertimos el render de tu cocina en un video animado, listo para Reels, TikTok o para enseñárselo a tu cliente.</p>
+    </div>
+    <div class="k-r2v">
+      <div class="r2v">
+        <div class="r2v-pair">
+          <div><span class="r2v-lbl">Render</span><img src="cocinas/k5.jpg" alt="Render de cocina con isla de piedra gris" loading="lazy"></div>
+          <div><span class="r2v-lbl v">Video</span><video src="videos/cocina_isla.mp4" poster="videos/cocina_isla_poster.jpg" autoplay muted loop playsinline controls preload="metadata"></video></div>
+        </div>
+        <div class="gcap">Isla de piedra gris · Render animado</div>
+      </div>
+      <div class="r2v">
+        <div class="r2v-pair">
+          <div><span class="r2v-lbl">Render</span><img src="cocinas/k6.jpg" alt="Render de cocina cálida con isla de madera y mármol" loading="lazy"></div>
+          <div><span class="r2v-lbl v">Video</span><video src="videos/cocina_familia.mp4" poster="videos/cocina_familia_poster.jpg" autoplay muted loop playsinline controls preload="metadata"></video></div>
+        </div>
+        <div class="gcap">Cocina cálida en familia · Render animado</div>
+      </div>
+    </div>
+
     <div class="pkgs four">
 
       <div class="pkg">
@@ -849,7 +908,7 @@
 <script>
   (function(){
     // marca para animar: títulos, párrafos de sección, tarjetas, pasos, videos
-    var sel = 'h1, h2, .sec-head p, .vcard, .pkg, .vid, .step, .gvid, .transfer, .launch h2, .launch p';
+    var sel = 'h1, h2, .sec-head p, .vcard, .pkg, .vid, .step, .gvid, .k-gal figure, .r2v, .transfer, .launch h2, .launch p';
     document.querySelectorAll(sel).forEach(function(el){ el.classList.add('reveal'); });
     var io = new IntersectionObserver(function(entries){
       entries.forEach(function(e){
