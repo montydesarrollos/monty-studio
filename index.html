@@ -1,0 +1,601 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Monty Studio — Renders y videos que venden tu proyecto antes de construirlo</title>
+<style>
+  :root{
+    --bg:#05070d;
+    --bg-2:#0a0f1a;
+    --ink:#eef4ff;
+    --muted:#8fa3c0;
+    --blue:#1f9dff;
+    --blue-bright:#38b6ff;
+    --blue-deep:#0b6fc4;
+    --line:rgba(56,182,255,.16);
+    --card:#0c1220;
+    --gold:#f4c56a;
+    --good:#28c46b;
+  }
+  *{box-sizing:border-box;margin:0;padding:0}
+  html{scroll-behavior:smooth;overflow-x:hidden;width:100%;max-width:100%}
+  body{
+    background:var(--bg);
+    color:var(--ink);
+    font-family:'Inter','Segoe UI',system-ui,-apple-system,sans-serif;
+    line-height:1.55;
+    overflow-x:hidden;
+    width:100%;
+    max-width:100%;
+    position:relative;
+  }
+  .wrap{max-width:1120px;margin:0 auto;padding:0 22px}
+  /* ---------- reveal al scroll ---------- */
+  .reveal{opacity:0;transform:translateY(24px);transition:opacity .7s ease,transform .7s ease}
+  .reveal.on{opacity:1;transform:translateY(0)}
+  h1,h2,h3{font-family:'Archivo','Inter',system-ui,sans-serif;font-weight:800;line-height:1.06;letter-spacing:-.02em}
+  .blue{color:var(--blue-bright)}
+  .eyebrow{
+    font-size:.74rem;letter-spacing:.32em;text-transform:uppercase;
+    color:var(--blue-bright);font-weight:700;margin-bottom:18px;
+  }
+
+  /* ---------- top bar ---------- */
+  .top{
+    position:sticky;top:0;z-index:50;
+    background:rgba(5,7,13,.82);backdrop-filter:blur(14px);
+    border-bottom:1px solid var(--line);
+  }
+  .top .wrap{display:flex;align-items:center;justify-content:space-between;height:66px}
+  .top img{height:34px;width:auto}
+  .top a.cta-mini{
+    background:var(--blue);color:#04121f;font-weight:700;
+    padding:10px 18px;border-radius:9px;text-decoration:none;font-size:.9rem;
+    transition:.2s;white-space:nowrap;
+  }
+  .top a.cta-mini:hover{background:var(--blue-bright)}
+
+  /* ---------- hero ---------- */
+  .hero{position:relative;padding:76px 0 60px;text-align:center;overflow:hidden}
+  .hero::before{
+    content:"";position:absolute;inset:0;z-index:0;
+    background:
+      radial-gradient(680px 340px at 50% -6%, rgba(31,157,255,.20), transparent 70%),
+      radial-gradient(500px 400px at 88% 20%, rgba(11,111,196,.14), transparent 70%);
+  }
+  .hero .wrap{position:relative;z-index:1}
+  .hero .logo-hero{height:120px;width:auto;margin-bottom:30px;filter:drop-shadow(0 8px 40px rgba(31,157,255,.25))}
+  .hero h1{font-size:clamp(2.05rem,6vw,3.55rem);margin-bottom:20px}
+  .hero p.sub{
+    font-size:clamp(1.02rem,2.4vw,1.28rem);color:var(--muted);
+    max-width:640px;margin:0 auto 34px;
+  }
+  .hero .cta-row{display:flex;gap:14px;justify-content:center;flex-wrap:wrap}
+  .btn{
+    display:inline-flex;align-items:center;gap:9px;
+    padding:16px 30px;border-radius:12px;text-decoration:none;
+    font-weight:700;font-size:1.02rem;transition:.2s;cursor:pointer;border:none;
+  }
+  .btn-main{background:var(--blue);color:#04121f;box-shadow:0 10px 34px rgba(31,157,255,.34)}
+  .btn-main:hover{background:var(--blue-bright);transform:translateY(-2px)}
+  .btn-ghost{background:transparent;color:var(--ink);border:1px solid var(--line)}
+  .btn-ghost:hover{border-color:var(--blue);color:var(--blue-bright)}
+  .trust{margin-top:30px;display:flex;gap:26px;justify-content:center;flex-wrap:wrap;color:var(--muted);font-size:.9rem}
+  .trust span{display:inline-flex;align-items:center;gap:8px}
+  .trust .dot{width:7px;height:7px;border-radius:50%;background:var(--good);box-shadow:0 0 10px var(--good)}
+
+  /* ---------- strip ---------- */
+  .strip{border-top:1px solid var(--line);border-bottom:1px solid var(--line);background:var(--bg-2)}
+  .strip .wrap{display:grid;grid-template-columns:repeat(3,1fr);gap:1px;text-align:center}
+  .strip .cell{padding:26px 14px}
+  .strip .num{font-size:1.9rem;font-weight:800;color:var(--blue-bright);font-family:'Archivo',sans-serif}
+  .strip .lbl{font-size:.82rem;color:var(--muted);margin-top:4px}
+
+  /* ---------- section ---------- */
+  section{padding:70px 0}
+  .sec-head{text-align:center;max-width:620px;margin:0 auto 48px}
+  .sec-head h2{font-size:clamp(1.7rem,4vw,2.5rem);margin-bottom:14px}
+  .sec-head p{color:var(--muted);font-size:1.05rem}
+
+  /* ---------- problem/value ---------- */
+  .value-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:20px}
+  .vcard{
+    background:var(--card);border:1px solid var(--line);border-radius:16px;
+    padding:30px 26px;transition:.2s;
+  }
+  .vcard:hover{border-color:rgba(56,182,255,.4);transform:translateY(-3px)}
+  .vcard .ic{
+    width:48px;height:48px;border-radius:12px;
+    display:flex;align-items:center;justify-content:center;margin-bottom:18px;
+    background:rgba(31,157,255,.12);font-size:1.5rem;
+  }
+  .vcard h3{font-size:1.16rem;margin-bottom:9px}
+  .vcard p{color:var(--muted);font-size:.97rem}
+
+  /* ---------- packages ---------- */
+  .pkgs{display:grid;grid-template-columns:repeat(3,1fr);gap:22px;align-items:stretch}
+  .pkg{
+    position:relative;background:var(--card);border:1px solid var(--line);
+    border-radius:20px;padding:34px 28px;display:flex;flex-direction:column;transition:.25s;
+  }
+  .pkg:hover{transform:translateY(-4px)}
+  .pkg.feat{
+    border:1.5px solid var(--blue);
+    background:linear-gradient(180deg,rgba(31,157,255,.09),var(--card) 40%);
+    box-shadow:0 20px 60px rgba(31,157,255,.18);
+  }
+  .pkg .tag{
+    position:absolute;top:-13px;left:50%;transform:translateX(-50%);
+    background:var(--blue);color:#04121f;font-weight:800;font-size:.72rem;
+    letter-spacing:.12em;text-transform:uppercase;padding:6px 16px;border-radius:20px;white-space:nowrap;
+  }
+  .pkg .pname{font-size:.82rem;letter-spacing:.2em;text-transform:uppercase;color:var(--blue-bright);font-weight:700}
+  .pkg .price{font-family:'Archivo',sans-serif;font-size:2.7rem;font-weight:800;margin:12px 0 2px}
+  .pkg .price small{font-size:1.1rem;color:var(--muted);font-weight:600}
+  .pkg .was{color:var(--muted);text-decoration:line-through;font-size:1rem;margin-bottom:18px}
+  .pkg ul{list-style:none;margin:8px 0 26px;flex:1}
+  .pkg li{padding:9px 0;padding-left:28px;position:relative;font-size:.96rem;border-bottom:1px solid rgba(255,255,255,.04)}
+  .pkg li::before{
+    content:"✓";position:absolute;left:0;top:9px;color:var(--good);font-weight:800;
+  }
+  .pkg li.gift{color:var(--gold)}
+  .pkg li.gift::before{content:"★";color:var(--gold)}
+  .pkg .pcta{
+    display:block;text-align:center;padding:15px;border-radius:12px;
+    text-decoration:none;font-weight:700;transition:.2s;
+  }
+  .pkg .pcta.solid{background:var(--blue);color:#04121f}
+  .pkg .pcta.solid:hover{background:var(--blue-bright)}
+  .pkg .pcta.outline{background:transparent;color:var(--ink);border:1px solid var(--line)}
+  .pkg .pcta.outline:hover{border-color:var(--blue);color:var(--blue-bright)}
+  .pcta-group{display:flex;flex-direction:column;gap:8px}
+  .pcta-wa{
+    display:block;text-align:center;padding:11px;border-radius:10px;text-decoration:none;
+    font-weight:600;font-size:.86rem;color:var(--muted);background:transparent;
+    border:1px solid rgba(255,255,255,.08);transition:.2s;
+  }
+  .pcta-wa:hover{color:#25d366;border-color:rgba(37,211,102,.4)}
+
+  /* ---------- launch banner ---------- */
+  .launch{background:linear-gradient(100deg,#f4b60a,#ffd94d);color:#1a1200;text-align:center}
+  .launch .wrap{padding:44px 22px}
+  .launch h2{font-size:clamp(1.5rem,4vw,2.2rem);color:#1a1200}
+  .launch p{font-size:1.05rem;margin-top:10px;font-weight:600;opacity:.85}
+  .launch .cd{
+    display:inline-flex;gap:10px;margin-top:22px;font-weight:800;
+    background:rgba(26,18,0,.14);padding:12px 22px;border-radius:12px;font-size:1.05rem;
+  }
+
+  /* ---------- carrusel de renders ---------- */
+  .marquee{width:100%;max-width:100%;overflow:hidden;position:relative;-webkit-mask-image:linear-gradient(90deg,transparent,#000 8%,#000 92%,transparent);mask-image:linear-gradient(90deg,transparent,#000 8%,#000 92%,transparent)}
+  .marquee-track{display:flex;gap:18px;width:max-content;animation:scroll 32s linear infinite}
+  .marquee:hover .marquee-track{animation-play-state:paused}
+  .marquee-track img{height:420px;width:auto;border-radius:14px;border:1px solid var(--line);object-fit:cover;display:block}
+  @keyframes scroll{from{transform:translateX(0)}to{transform:translateX(calc(-50% - 9px))}}
+  @media(max-width:860px){.marquee-track img{height:300px}}
+
+  /* ---------- carrusel end ---------- */
+
+  /* ---------- galería ---------- */
+  .gallery{display:grid;grid-template-columns:repeat(3,1fr);gap:20px}
+  .gvid{background:var(--card);border:1px solid var(--line);border-radius:16px;overflow:hidden;transition:.2s}
+  .gvid:hover{transform:translateY(-3px);border-color:rgba(56,182,255,.4)}
+  .gvid video{width:100%;aspect-ratio:9/16;object-fit:contain;display:block;background:#000}
+  .gcap{padding:14px 16px;font-size:.9rem;color:var(--muted);font-weight:600}
+
+  /* ---------- videos sueltos ---------- */
+  .vids{display:grid;grid-template-columns:repeat(2,1fr);gap:22px;max-width:760px;margin:0 auto}
+  .vid{background:var(--card);border:1px solid var(--line);border-radius:18px;padding:30px 28px;display:flex;flex-direction:column;transition:.2s}
+  .vid:hover{transform:translateY(-3px);border-color:rgba(56,182,255,.4)}
+  .vhead{display:flex;justify-content:space-between;align-items:baseline;margin-bottom:16px}
+  .vname{font-family:'Archivo',sans-serif;font-weight:800;font-size:1.25rem}
+  .vdur{font-size:.82rem;color:var(--muted)}
+  .vprice{font-family:'Archivo',sans-serif;font-size:2.3rem;font-weight:800}
+  .vprice small{font-size:1rem;color:var(--muted);font-weight:600}
+  .vwas{color:var(--muted);text-decoration:line-through;font-size:.95rem;margin-bottom:18px}
+  .vid ul{list-style:none;margin:6px 0 24px;flex:1}
+  .vid li{padding:8px 0;padding-left:26px;position:relative;font-size:.94rem;border-bottom:1px solid rgba(255,255,255,.04)}
+  .vid li::before{content:"✓";position:absolute;left:0;top:8px;color:var(--good);font-weight:800}
+  .vid li.on::before{content:"♪";color:var(--gold)}
+  .vid li.on{color:var(--gold)}
+  .vid li.off::before{content:"♪";color:var(--muted)}
+
+  /* ---------- how ---------- */
+  .steps{display:grid;grid-template-columns:repeat(4,1fr);gap:18px;counter-reset:s}
+  .step{position:relative;padding:26px 22px;border-radius:16px;background-size:cover;background-position:center;border:1px solid var(--line);overflow:hidden;min-height:210px;display:flex;flex-direction:column;justify-content:flex-end}
+  .step::before{content:"";position:absolute;inset:0;background:linear-gradient(180deg,rgba(5,7,13,.35),rgba(5,7,13,.82));z-index:0}
+  .step>*{position:relative;z-index:1}
+  .step .n{
+    font-family:'Archivo',sans-serif;font-size:2.2rem;font-weight:800;
+    color:transparent;-webkit-text-stroke:1.5px var(--blue-bright);margin-bottom:10px;
+  }
+  .step h3{font-size:1.08rem;margin-bottom:6px}
+  .step p{color:#cdd8ea;font-size:.93rem}
+
+  /* ---------- faq ---------- */
+  .faq{max-width:760px;margin:0 auto}
+  details{
+    background:var(--card);border:1px solid var(--line);border-radius:13px;
+    padding:20px 24px;margin-bottom:12px;cursor:pointer;
+  }
+  details[open]{border-color:rgba(56,182,255,.4)}
+  summary{font-weight:700;font-size:1.03rem;list-style:none;display:flex;justify-content:space-between;align-items:center}
+  summary::-webkit-details-marker{display:none}
+  summary::after{content:"+";color:var(--blue-bright);font-size:1.4rem;font-weight:400}
+  details[open] summary::after{content:"−"}
+  details p{color:var(--muted);margin-top:14px;font-size:.97rem}
+
+  /* ---------- final cta ---------- */
+  .final{text-align:center;position:relative;overflow:hidden}
+  .final::before{
+    content:"";position:absolute;inset:0;
+    background:radial-gradient(600px 300px at 50% 50%,rgba(31,157,255,.16),transparent 70%);
+  }
+  .final .wrap{position:relative}
+  .final h2{font-size:clamp(1.8rem,5vw,3rem);margin-bottom:16px}
+  .final p{color:var(--muted);font-size:1.1rem;max-width:520px;margin:0 auto 30px}
+
+  /* ---------- transferencia ---------- */
+  .transfer{
+    max-width:440px;margin:36px auto 0;background:var(--card);
+    border:1px solid var(--line);border-radius:16px;padding:26px 28px;text-align:left;
+  }
+  .transfer-title{font-weight:700;font-size:1.05rem;margin-bottom:16px;text-align:center;color:var(--blue-bright)}
+  .transfer-row{display:flex;justify-content:space-between;align-items:center;padding:10px 0;border-bottom:1px solid rgba(255,255,255,.06)}
+  .transfer-row span{color:var(--muted);font-size:.9rem}
+  .transfer-row strong{font-size:.98rem;letter-spacing:.02em}
+  .transfer-note{color:var(--muted);font-size:.86rem;margin-top:16px;text-align:center;line-height:1.5}
+
+  /* ---------- footer ---------- */
+  footer{border-top:1px solid var(--line);padding:36px 0;text-align:center;color:var(--muted);font-size:.88rem}
+  footer img{height:30px;margin-bottom:14px;opacity:.9}
+  footer .fnote{margin-top:10px;font-size:.78rem;opacity:.7}
+
+  /* ---------- whatsapp float ---------- */
+  .wa{
+    position:fixed;right:20px;bottom:20px;z-index:60;
+    background:#25d366;color:#fff;width:58px;height:58px;border-radius:50%;
+    display:flex;align-items:center;justify-content:center;
+    box-shadow:0 8px 26px rgba(37,211,102,.5);text-decoration:none;font-size:1.7rem;
+    transition:.2s;
+  }
+  .wa:hover{transform:scale(1.08)}
+
+  @media(max-width:860px){
+    .value-grid,.pkgs,.steps,.vids,.gallery{grid-template-columns:1fr}
+    .strip .wrap{grid-template-columns:repeat(3,1fr)}
+    .pkg.feat{order:-1}
+    .hero{padding:52px 0 44px}
+    section{padding:52px 0}
+  }
+</style>
+</head>
+<body>
+
+<!-- TOP BAR -->
+<div class="top">
+  <div class="wrap">
+    <img src="monty-studio-logo.png" alt="Monty Studio">
+    <a href="#paquetes" class="cta-mini">Ver paquetes</a>
+  </div>
+</div>
+
+<!-- HERO -->
+<header class="hero">
+  <div class="wrap">
+    <img src="monty-studio-logo.png" alt="Monty Studio" class="logo-hero">
+    <h1>Vende tu proyecto <span class="blue">antes</span> de poner el primer ladrillo.</h1>
+    <p class="sub">Renders profesionales y videos de recorrido con inteligencia artificial. Entregamos en 24 a 72 horas, a una fracción del precio de un estudio tradicional.</p>
+    <div class="cta-row">
+      <a href="#paquetes" class="btn btn-main">Ver paquetes y precios →</a>
+      <a href="#como" class="btn btn-ghost">Cómo funciona</a>
+    </div>
+    <div class="trust">
+      <span><span class="dot"></span> Entrega en 24–72 h</span>
+      <span><span class="dot"></span> Video de recorrido incluido</span>
+      <span><span class="dot"></span> Para toda la República</span>
+    </div>
+  </div>
+</header>
+
+<!-- STRIP -->
+<div class="strip">
+  <div class="wrap">
+    <div class="cell"><div class="num">24–72h</div><div class="lbl">Tiempo de entrega</div></div>
+    <div class="cell"><div class="num">7</div><div class="lbl">Renders + video de regalo</div></div>
+    <div class="cell"><div class="num">100%</div><div class="lbl">Listo para redes y clientes</div></div>
+  </div>
+</div>
+
+<!-- GALERÍA DE MUESTRA -->
+<section id="muestra">
+  <div class="wrap">
+    <div class="sec-head">
+      <div class="eyebrow">Nuestro trabajo</div>
+      <h2>Mira lo que hacemos</h2>
+      <p>Videos reales de proyectos producidos por Monty Studio. Toca para reproducir.</p>
+    </div>
+    <div class="gallery">
+      <div class="gvid">
+        <video src="videos/Video_casa_amor.mp4" poster="videos/amor_poster.jpg" controls playsinline preload="metadata"></video>
+        <div class="gcap">Casa Amor · Recorrido habitado</div>
+      </div>
+      <div class="gvid">
+        <video src="videos/CASA_PLATINO.mp4" poster="videos/platino_poster.jpg" controls playsinline preload="metadata"></video>
+        <div class="gcap">Casa Platino · Recorrido con narración</div>
+      </div>
+      <div class="gvid">
+        <video src="videos/Plano_a_render_concordia.mp4" poster="videos/concordia_poster.jpg" controls playsinline preload="metadata"></video>
+        <div class="gcap">Casa Concordia · Plano a render</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- VALUE -->
+<section>
+  <div class="wrap">
+    <div class="sec-head">
+      <div class="eyebrow">Por qué Monty Studio</div>
+      <h2>El render bonito ya no basta. Tu cliente quiere <span class="blue">verse viviendo ahí</span>.</h2>
+    </div>
+    <div class="value-grid">
+      <div class="vcard">
+        <div class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="#38b6ff" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M13 2 3 14h7l-1 8 10-12h-7l1-8z"/></svg></div>
+        <h3>Rápido de verdad</h3>
+        <p>Mientras un estudio tradicional tarda de 3 a 5 días por render, nosotros te entregamos el paquete completo en 24 a 72 horas. Cierra ventas sin esperar.</p>
+      </div>
+      <div class="vcard">
+        <div class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="#38b6ff" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><rect x="2" y="4" width="20" height="16" rx="2"/><path d="M10 9l5 3-5 3V9z"/></svg></div>
+        <h3>No solo imágenes: experiencias</h3>
+        <p>Cada paquete incluye un video de recorrido animado con IA. Ese video es lo que hace que un comprador se enamore del espacio y se decida.</p>
+      </div>
+      <div class="vcard">
+        <div class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="#38b6ff" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M6 3h12l4 6-10 12L2 9z"/><path d="M2 9h20M12 3 8 9l4 12 4-12-4-6z"/></svg></div>
+        <h3>Calidad premium, precio justo</h3>
+        <p>Usamos las mismas herramientas de IA de los grandes estudios, sin sus costos. Por eso te damos más renders y video, por menos.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- CARRUSEL DE RENDERS -->
+<section id="renders" style="padding-bottom:40px">
+  <div class="wrap">
+    <div class="sec-head">
+      <div class="eyebrow">Galería de renders</div>
+      <h2>La calidad que entregamos</h2>
+      <p>Un vistazo a los renders que producimos para nuestros clientes.</p>
+    </div>
+  </div>
+  <div class="marquee">
+    <div class="marquee-track">
+      <img src="renders/r1.jpg" alt="Render Monty Studio">
+      <img src="renders/r2.jpg" alt="Render Monty Studio">
+      <img src="renders/r3.jpg" alt="Render Monty Studio">
+      <img src="renders/r4.jpg" alt="Render Monty Studio">
+      <!-- duplicado para bucle infinito sin salto -->
+      <img src="renders/r1.jpg" alt="Render Monty Studio" aria-hidden="true">
+      <img src="renders/r2.jpg" alt="Render Monty Studio" aria-hidden="true">
+      <img src="renders/r3.jpg" alt="Render Monty Studio" aria-hidden="true">
+      <img src="renders/r4.jpg" alt="Render Monty Studio" aria-hidden="true">
+    </div>
+  </div>
+</section>
+
+<!-- PACKAGES -->
+<section id="paquetes" style="background:var(--bg-2)">
+  <div class="wrap">
+    <div class="sec-head">
+      <div class="eyebrow">Paquetes de lanzamiento</div>
+      <h2>Elige tu paquete</h2>
+      <p>Precios de lanzamiento por tiempo limitado. Solo necesitamos tu modelo 3D con acabados.</p>
+    </div>
+    <div class="pkgs">
+
+      <!-- Básico -->
+      <div class="pkg">
+        <div class="pname">Esencial</div>
+        <div class="price">$1,999 <small>MXN</small></div>
+        <div class="was">Precio regular $2,999</div>
+        <ul>
+          <li>3 renders profesionales HD</li>
+          <li>1 video corto animado de 15s</li>
+          <li>Eliges el estilo del video</li>
+          <li>Formato vertical para Reels y TikTok</li>
+          <li>Entrega en 48 horas</li>
+        </ul>
+        <div class="pcta-group">
+          <a href="https://mpago.la/22woFbww" class="pcta outline">Comprar ahora</a>
+          <a href="https://wa.me/526681941106?text=Hola,%20me%20interesa%20el%20paquete%20Esencial%20de%20$1,999" class="pcta-wa">Tengo dudas</a>
+        </div>
+      <div class="pkg feat">
+        <div class="tag">Más elegido</div>
+        <div class="pname">Pro</div>
+        <div class="price">$2,999 <small>MXN</small></div>
+        <div class="was">Precio regular $4,499</div>
+        <ul>
+          <li>7 renders profesionales HD</li>
+          <li class="gift">1 video de recorrido de 22–30s de REGALO</li>
+          <li>Eliges el estilo del video de nuestro catálogo</li>
+          <li>Formato a elegir: Reels/TikTok u horizontal</li>
+          <li>1 ronda de ajustes incluida</li>
+          <li>Entrega en 48–72 horas</li>
+        </ul>
+        <div class="pcta-group">
+          <a href="https://mpago.la/1o6pppc" class="pcta solid">Comprar ahora →</a>
+          <a href="https://wa.me/526681941106?text=Hola,%20me%20interesa%20el%20paquete%20Pro%20de%20$2,999" class="pcta-wa">Tengo dudas</a>
+        </div>
+      </div>
+
+      <!-- Premium -->
+      <div class="pkg">
+        <div class="pname">Premium</div>
+        <div class="price">$4,999 <small>MXN</small></div>
+        <div class="was">Precio regular $7,499</div>
+        <ul>
+          <li>12 renders profesionales en 4K</li>
+          <li class="gift">1 video de recorrido de 30–45s de REGALO</li>
+          <li>Cualquier estilo de nuestro catálogo</li>
+          <li>Formato a elegir: Reels/TikTok u horizontal</li>
+          <li>Música exclusiva y narración</li>
+          <li>2 rondas de ajustes</li>
+          <li>Entrega en 48–72 horas</li>
+        </ul>
+        <div class="pcta-group">
+          <a href="https://mpago.la/2xKvwkx" class="pcta outline">Comprar ahora</a>
+          <a href="https://wa.me/526681941106?text=Hola,%20me%20interesa%20el%20paquete%20Premium%20de%20$4,999" class="pcta-wa">Tengo dudas</a>
+        </div>
+<div class="launch">
+  <div class="wrap">
+    <h2>Oferta de lanzamiento — solo 10 proyectos este mes</h2>
+    <p>Aparta tu lugar con estos precios antes de que suban a tarifa regular.</p>
+    <div class="cd">Cupos limitados · Precios congelados solo este mes</div>
+  </div>
+</div>
+
+<!-- VIDEOS SUELTOS -->
+<section id="videos">
+  <div class="wrap">
+    <div class="sec-head">
+      <div class="eyebrow">¿Solo quieres el video?</div>
+      <h2>Videos animados por separado</h2>
+      <p>¿Ya tienes tus renders y solo necesitas el video? También los vendemos sueltos, listos para Reels y TikTok.</p>
+    </div>
+    <div class="vids">
+      <div class="vid">
+        <div class="vhead">
+          <div class="vname">Video Recorrido</div>
+          <div class="vdur">22 a 30 segundos</div>
+        </div>
+        <div class="vprice">$899 <small>MXN</small></div>
+        <div class="vwas">antes $1,799</div>
+        <ul>
+          <li>Recorrido animado completo</li>
+          <li class="on">Música original y narración</li>
+          <li>Formato para Reels y TikTok</li>
+          <li>Listo para promocionar</li>
+        </ul>
+        <div class="pcta-group">
+          <a href="https://mpago.la/2DkyGTU" class="pcta solid">Comprar $899 →</a>
+        </div>
+      </div>
+      <div class="vid">
+        <div class="vhead">
+          <div class="vname">Video Corto</div>
+          <div class="vdur">15 segundos</div>
+        </div>
+        <div class="vprice">$449 <small>MXN</small></div>
+        <div class="vwas">antes $999</div>
+        <ul>
+          <li>Clip animado dinámico</li>
+          <li class="off">Música genérica de catálogo</li>
+          <li>Formato para Reels y TikTok</li>
+          <li>Ideal para redes rápidas</li>
+        </ul>
+        <div class="pcta-group">
+          <a href="https://mpago.la/1GNBVwQ" class="pcta outline">Comprar $449</a>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- HOW -->
+<section id="como">
+  <div class="wrap">
+    <div class="sec-head">
+      <div class="eyebrow">Cómo funciona</div>
+      <h2>De tu modelo a un video que vende, en 4 pasos</h2>
+    </div>
+    <div class="steps">
+      <div class="step" style="background-image:url('pasos/paso1.jpg')"><div class="n">01</div><h3>Nos envías tu modelo</h3><p>Tu proyecto 3D con los acabados que quieres mostrar: muebles, materiales, iluminación.</p></div>
+      <div class="step" style="background-image:url('pasos/paso2.jpg')"><div class="n">02</div><h3>Elegimos el estilo</h3><p>Escoges el estilo de render y de video que mejor va con tu propiedad y tu cliente.</p></div>
+      <div class="step" style="background-image:url('pasos/paso3.jpg')"><div class="n">03</div><h3>Producimos con IA</h3><p>Generamos tus renders y tu video de recorrido con calidad profesional, rapidísimo.</p></div>
+      <div class="step" style="background-image:url('pasos/paso4.jpg')"><div class="n">04</div><h3>Recibes y vendes</h3><p>En 24–72h tienes todo listo para publicar en redes y enseñar a tus clientes.</p></div>
+    </div>
+  </div>
+</section>
+
+<!-- FAQ -->
+<section style="background:var(--bg-2)">
+  <div class="wrap">
+    <div class="sec-head">
+      <div class="eyebrow">Preguntas frecuentes</div>
+      <h2>Lo que necesitas saber</h2>
+    </div>
+    <div class="faq">
+      <details open>
+        <summary>¿Qué necesitan de mí para empezar?</summary>
+        <p>Tu modelo 3D del proyecto con los acabados ya incluidos: muebles, tipo de piedra o materiales en muros, plafones, iluminación. Entre más completo esté tu modelo, más fiel y espectacular será el resultado.</p>
+      </details>
+      <details>
+        <summary>¿En cuánto tiempo entregan?</summary>
+        <p>Entre 24 y 72 horas según el paquete. Los paquetes más pequeños salen más rápido. Si tienes prisa, avísanos y vemos cómo priorizarlo.</p>
+      </details>
+      <details>
+        <summary>¿Los renders y videos son con inteligencia artificial?</summary>
+        <p>Sí. Usamos las herramientas de IA más avanzadas del mercado, las mismas de los grandes estudios, lo que nos permite darte más calidad y rapidez por mucho menos. Son piezas conceptuales y de marketing, ideales para vender y promocionar tu proyecto.</p>
+      </details>
+      <details>
+        <summary>¿Puedo pedir ajustes si algo no me gusta?</summary>
+        <p>Claro. Los paquetes Pro y Premium incluyen rondas de ajustes. Trabajamos hasta que el resultado represente bien tu proyecto.</p>
+      </details>
+      <details>
+        <summary>¿Trabajan en toda la República?</summary>
+        <p>Sí. Todo es digital: nos mandas tu modelo y te entregamos por internet, estés donde estés en México o Latinoamérica.</p>
+      </details>
+    </div>
+  </div>
+</section>
+
+<!-- FINAL CTA -->
+<section class="final" id="contacto">
+  <div class="wrap">
+    <div class="eyebrow">Empieza hoy</div>
+    <h2>Tu próximo proyecto se puede <span class="blue">vender solo</span>.</h2>
+    <p>Escríbenos por WhatsApp, cuéntanos tu proyecto y te ayudamos a elegir el paquete ideal. Sin compromiso.</p>
+    <a href="https://wa.me/526681941106?text=Hola%20Monty%20Studio,%20quiero%20información%20sobre%20los%20paquetes%20de%20renders%20y%20video"
+       class="btn btn-main" style="font-size:1.15rem;padding:18px 40px">
+       <svg viewBox="0 0 24 24" width="20" height="20" fill="#04121f"><path d="M12 2a10 10 0 0 0-8.6 15l-1.3 4.8 4.9-1.3A10 10 0 1 0 12 2zm0 18a8 8 0 0 1-4.1-1.1l-.3-.2-2.9.8.8-2.8-.2-.3A8 8 0 1 1 12 20zm4.4-6c-.2-.1-1.4-.7-1.6-.8s-.4-.1-.5.1-.6.8-.8 1-.3.2-.5.1a6.5 6.5 0 0 1-3.2-2.8c-.2-.4.2-.4.6-1.2.1-.2 0-.3 0-.5s-.5-1.3-.7-1.7-.4-.4-.5-.4h-.5a1 1 0 0 0-.7.3A3 3 0 0 0 6 8.3a5.2 5.2 0 0 0 1.1 2.8 11.9 11.9 0 0 0 4.6 4 5.3 5.3 0 0 0 3.2.7 2.7 2.7 0 0 0 1.8-1.3 2.2 2.2 0 0 0 .2-1.3c-.1-.1-.3-.2-.5-.3z"/></svg>
+       Escribir por WhatsApp
+    </a>
+
+    <div class="transfer">
+      <div class="transfer-title">¿Prefieres transferencia?</div>
+      <div class="transfer-row"><span>Banco</span><strong>Mercado Pago W</strong></div>
+      <div class="transfer-row"><span>Titular</span><strong>Arturo Tadeo Montoya Liera</strong></div>
+      <div class="transfer-row"><span>CLABE</span><strong>722969010411717841</strong></div>
+      <p class="transfer-note">Haz tu transferencia y envíanos el comprobante por WhatsApp junto con el paquete que elegiste. Empezamos tu proyecto el mismo día.</p>
+    </div>
+  </div>
+</section>
+
+<!-- FOOTER -->
+<footer>
+  <div class="wrap">
+    <img src="monty-studio-logo.png" alt="Monty Studio">
+    <p>Visualizamos ideas, creamos experiencias.</p>
+    <p class="fnote">© 2026 Monty Studio · Renders y videos arquitectónicos con IA · México</p>
+  </div>
+</footer>
+
+<a href="https://wa.me/526681941106?text=Hola%20Monty%20Studio,%20quiero%20información" class="wa" aria-label="WhatsApp"><svg viewBox="0 0 24 24" width="30" height="30" fill="#fff"><path d="M12 2a10 10 0 0 0-8.6 15l-1.3 4.8 4.9-1.3A10 10 0 1 0 12 2zm0 18a8 8 0 0 1-4.1-1.1l-.3-.2-2.9.8.8-2.8-.2-.3A8 8 0 1 1 12 20zm4.4-6c-.2-.1-1.4-.7-1.6-.8s-.4-.1-.5.1-.6.8-.8 1-.3.2-.5.1a6.5 6.5 0 0 1-3.2-2.8c-.2-.4.2-.4.6-1.2.1-.2 0-.3 0-.5s-.5-1.3-.7-1.7-.4-.4-.5-.4h-.5a1 1 0 0 0-.7.3A3 3 0 0 0 6 8.3a5.2 5.2 0 0 0 1.1 2.8 11.9 11.9 0 0 0 4.6 4 5.3 5.3 0 0 0 3.2.7 2.7 2.7 0 0 0 1.8-1.3 2.2 2.2 0 0 0 .2-1.3c-.1-.1-.3-.2-.5-.3z"/></svg></a>
+
+<script>
+  (function(){
+    // marca para animar: títulos, párrafos de sección, tarjetas, pasos, videos
+    var sel = 'h1, h2, .sec-head p, .vcard, .pkg, .vid, .step, .gvid, .transfer, .launch h2, .launch p';
+    document.querySelectorAll(sel).forEach(function(el){ el.classList.add('reveal'); });
+    var io = new IntersectionObserver(function(entries){
+      entries.forEach(function(e){
+        if(e.isIntersecting){ e.target.classList.add('on'); io.unobserve(e.target); }
+      });
+    }, { threshold: 0.12 });
+    document.querySelectorAll('.reveal').forEach(function(el){ io.observe(el); });
+  })();
+</script>
+
+</body>
+</html>
