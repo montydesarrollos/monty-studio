@@ -4,7 +4,7 @@
 //
 // Variables de entorno en Vercel:
 //   TELEGRAM_BOT_TOKEN    token que da @BotFather
-//   TELEGRAM_CHAT_ID      tu chat id de Telegram
+//   TELEGRAM_CHAT_ID      (opcional) chat de Telegram; por defecto el de Arturo
 //   KAPSO_WEBHOOK_SECRET  secreto del webhook en Kapso (opcional pero recomendado)
 
 import crypto from 'node:crypto';
@@ -50,7 +50,7 @@ export function revisarEvento(evento, payload) {
 
 async function avisarTelegram(texto) {
   const token = process.env.TELEGRAM_BOT_TOKEN;
-  const chat = process.env.TELEGRAM_CHAT_ID;
+  const chat = process.env.TELEGRAM_CHAT_ID || '8941023248'; // chat de Arturo
   if (!token || !chat) throw new Error('Faltan TELEGRAM_BOT_TOKEN o TELEGRAM_CHAT_ID');
   const r = await fetch(`https://api.telegram.org/bot${token}/sendMessage`, {
     method: 'POST',
